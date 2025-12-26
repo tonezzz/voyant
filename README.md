@@ -9,6 +9,15 @@ For CLI: `cd root && npm run cli`. Minimal env: `LLM_PROVIDER_BASEURL` +
 `LLM_API_KEY` (or `OPENROUTER_API_KEY`), plus optional Amadeus/Vectara/Search
 keys when those tools are used.
 
+## CI/CD (default)
+
+This repo uses GitHub Pull Requests targeting `master` as the default delivery path.
+
+- **CI**: GitHub Actions workflow at `.github/workflows/ci.yml` runs on:
+  - PRs to `master`
+  - pushes to `master`
+- **Merge strategy**: use **Rebase and merge** for PRs into `master`.
+
 Architecture focuses on AI‑first planning (OpenAI‑style tools), strict JSON
 parsing via Zod, non‑blocking async I/O with explicit timeouts/signals, and a
 verification pipeline that stores receipts and artifacts for `/why`.
